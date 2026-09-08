@@ -170,6 +170,38 @@
     A: 0, // rotation about the x-axis
     B: 0, // rotation about the z-axis
     SHADE: ".,-~:;=!*#$@",
+    R1: 1, // tube radius
+    R2: 2, // center-to-tube radius
+
+    // The theta and phi sweeps are identical on every frame, so their trig --
+    // and the tube-circle point theta feeds -- is tabulated once here rather
+    // than recomputed ~57k times per frame in the inner loop.
+    init() {
+      if (this.phiCos) return;
+
+      const nPhi = Math.ceil(6.28 / 0.02);
+      this.phiCos = new Float64Array(nPhi);
+      this.phiSin = new Float64Array(nPhi);
+      for (let i = 0; i < nPhi; i++) {
+        const phi = i * 0.02;
+        this.phiCos[i] = Math.cos(phi);
+        this.phiSin[i] = Math.sin(phi);
+      }
+
+      const nTheta = Math.ceil(6.28 / 0.07);
+      this.thetaCos = new Float64Array(nTheta);
+      this.thetaSin = new Float64Array(nTheta);
+      this.cx = new Float64Array(nTheta); // point on the tube circle
+      this.cy = new Float64Array(nTheta);
+      for (let i = 0; i < nTheta; i++) {
+        const theta = i * 0.07;
+        const ct = Math.cos(theta), st = Math.sin(theta);
+        this.thetaCos[i] = ct;
+        this.thetaSin[i] = st;
+        this.cx[i] = this.R2 + this.R1 * ct;
+        this.cy[i] = this.R1 * st;
+      }
+    },
 
     frame() {
       const { W, H } = gridSize(this.el);
@@ -179,27 +211,25 @@
     },
 
     render(W, H) {
-      const { SHADE } = this;
+      const { SHADE, phiCos, phiSin, thetaCos, thetaSin } = this;
       const cA = Math.cos(this.A), sA = Math.sin(this.A);
       const cB = Math.cos(this.B), sB = Math.sin(this.B);
 
       const out = new Array(W * H).fill(" ");
       const zbuf = new Array(W * H).fill(0);
 
-      const R1 = 1; // tube radius
-      const R2 = 2; // center-to-tube radius
       const K2 = 5; // viewer distance
       // Scale so the donut fits; y is halved because cells are ~2:1.
       const K1 = Math.min(W / 3, H / 1.5) * 1.3;
       const ASPECT = 0.46;
 
-      for (let theta = 0; theta < 6.28; theta += 0.07) {
-        const ct = Math.cos(theta), st = Math.sin(theta);
-        const cx = R2 + R1 * ct; // point on the tube circle
-        const cy = R1 * st;
+      for (let t = 0; t < thetaCos.length; t++) {
+        const ct = thetaCos[t], st = thetaSin[t];
+        const cx = this.cx[t];
+        const cy = this.cy[t];
 
-        for (let phi = 0; phi < 6.28; phi += 0.02) {
-          const cp = Math.cos(phi), sp = Math.sin(phi);
+        for (let p = 0; p < phiCos.length; p++) {
+          const cp = phiCos[p], sp = phiSin[p];
 
           const x = cx * (cB * cp + sA * sB * sp) - cy * cA * sB;
           const y = cx * (sB * cp - sA * cB * sp) + cy * cA * cB;

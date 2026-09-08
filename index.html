@@ -3,11 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Jett Schreiber, a software developer with a focus on graphics, rendering, and GPU programming." />
+  <meta name="description" content="Portfolio of Jett Schreiber, a software developer with experience across graphics, performance-minded engineering, and general software development." />
   <title>Jett Schreiber :: Software Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph / link previews. Absolute URLs required: the scraper is not
+       on this origin, so a relative path resolves to nothing. -->
+  <meta property="og:title" content="Jett Schreiber :: Software Developer" />
+  <meta property="og:description" content="Software developer with experience across graphics, performance-minded engineering, and general software development. Currently looking for my next role." />
+  <meta property="og:image" content="https://schreiberjett.ca/pics/harmonic.png" />
+  <meta property="og:url" content="https://schreiberjett.ca/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- All three faces render above the fold (serif h1, sans lede, mono nav), so
+       each is preloaded. crossorigin is required even same-origin: fonts are
+       always fetched in CORS mode, and without it the preload is discarded. -->
+  <link rel="preload" href="./fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -52,11 +65,11 @@
         I'm <span class="accent">Jett Schreiber</span>.
       </h1>
       <p class="hero__lede">
-        I am a software developer with a focus on graphics, GPUs, and real-time
-        systems, along with a broader interest in performance-minded engineering.
-        I write shaders, build renderers, and care about the frame budget, but
-        I'm just as comfortable elsewhere in the stack. Currently looking for my
-        next role.
+        I am a software developer with experience across graphics and real-time
+        systems, backed by a broader interest in performance-minded engineering
+        and problem solving wherever it shows up in the stack. I like digging
+        into hard technical problems, whether that's a shader, a data pipeline,
+        or an everyday application. Currently looking for my next role.
       </p>
       <div class="hero__cta">
         <a href="#projects" class="btn btn--primary">view projects</a>
@@ -65,7 +78,7 @@
       <div class="hero__meta">
         <code>~/portfolio</code>
         <span class="sep">·</span>
-        <code>last updated <time datetime="2026-07-27">jul 2026</time></code>
+        <code>last updated <time datetime="2026-09-08">sep 2026</time></code>
       </div>
     </section>
 
@@ -77,14 +90,15 @@
       <div class="about">
         <div class="about__body">
           <p>
-            Most of my work lives somewhere on the path from a math problem to a
-            pixel. This can include things like shaders, rendering pipelines, GPU compute, and the geometry
-            and lighting that drive them. My work has largely been in the real-time pipeline, 
-            but I'm always willing to dive into an asynchronous application. 
+            I'm a software developer who enjoys working across the stack, from
+            low-level performance work to everyday application code. Some of
+            that has taken the shape of shaders, rendering pipelines, and GPU
+            compute, but I'm just as comfortable picking up a new language,
+            framework, or problem domain.
           </p>
           <p>
-            Outside of work, I read SIGGRAPH papers, build modeling tools, 
-            and experiment with new graphics tech.
+            Outside of work, I read technical papers, build small tools,
+            and experiment with new tech.
           </p>
         </div>
         <aside class="about__stack" aria-label="Tech stack">
@@ -108,11 +122,11 @@
           <span class="console__controls" aria-hidden="true">
             <span class="console__btn">&#9472;</span>
             <span class="console__btn">&#9633;</span>
-            <span class="console__btn console__btn--close" data-tip="but its pretty :(">&#10005;</span>
+            <span class="console__btn console__btn--close" data-tip="but it's pretty :(">&#10005;</span>
           </span>
         </div>
         <pre id="starfield" class="console__screen" aria-hidden="true"
-             data-idle="warp drive idle: reduced motion preference detected"></pre>
+             data-idle="warp drive idle :: requires javascript and motion"></pre>
       </div>
     </section>
 
@@ -127,7 +141,7 @@
           <div class="project__head">
             <h3 class="project__title">harmonic-cage</h3>
             <div class="project__links">
-              <a href="https://github.com/Cthulhu5227/harmonic-cage" aria-label="GitHub repo"><svg class="icon"><use href="#i-github" /></svg></a>
+              <a href="https://github.com/Cthulhu5227/harmonic-cage" aria-label="GitHub repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github" /></svg></a>
             </div>
           </div>
           <p class="project__desc">
@@ -156,14 +170,15 @@
           <div class="project__head">
             <h3 class="project__title">4d-Physics-Engine</h3>
             <div class="project__links">
-              <a href="https://github.com/JohnnyTheBus/4d-Physics-Engine" aria-label="GitHub repo"><svg class="icon"><use href="#i-github" /></svg></a>
+              <a href="https://github.com/JohnnyTheBus/4d-Physics-Engine" aria-label="GitHub repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github" /></svg></a>
             </div>
           </div>
           <p class="project__desc">
-            A basic physics engine working in 4-dimensional space. Implements
-            collision detection, constraint solving, and rigid-body dynamics in
-            a hyperspace environment. Includes visualization tools across multiple
-            platforms to explore and interact with 4D physical systems in real time.
+            A basic physics engine working in 4-dimensional space, built with a
+            small team on a shared repo. Implements collision detection,
+            constraint solving, and rigid-body dynamics in a hyperspace
+            environment. Includes visualization tools across multiple platforms
+            to explore and interact with 4D physical systems in real time.
           </p>
           <ul class="project__tags">
             <li>Python</li>
@@ -171,6 +186,7 @@
             <li>OpenGL / Vispy</li>
             <li>Physics Simulation</li>
             <li>4D Visualization</li>
+            <li>Collaboration</li>
           </ul>
         </li>
 
@@ -179,8 +195,8 @@
           <div class="project__head">
             <h3 class="project__title">lcp-forge</h3>
             <div class="project__links">
-              <a href="https://github.com/Cthulhu5227/lcp-forge" aria-label="GitHub repo"><svg class="icon"><use href="#i-github" /></svg></a>
-              <a href="http://schreiberjett.ca/lcp-forge/" aria-label="Live site"><svg class="icon"><use href="#i-external" /></svg></a>
+              <a href="https://github.com/Cthulhu5227/lcp-forge" aria-label="GitHub repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github" /></svg></a>
+              <a href="http://schreiberjett.ca/lcp-forge/" aria-label="Live site" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external" /></svg></a>
             </div>
           </div>
           <p class="project__desc">
@@ -197,10 +213,11 @@
         </li>
 
         <li class="project">
+          <img class="project__media" src="pics/tarantula.png" alt="An eight-legged tarantula agent walking toward a target cube in the Unity ML-Agents training environment." loading="lazy" />
           <div class="project__head">
             <h3 class="project__title">tarantula-animation-controller</h3>
             <div class="project__links">
-              <a href="https://github.com/Cthulhu5227/tarantula_animation_controller" aria-label="GitHub repo"><svg class="icon"><use href="#i-github" /></svg></a>
+              <a href="https://github.com/Cthulhu5227/tarantula_animation_controller" aria-label="GitHub repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github" /></svg></a>
             </div>
           </div>
           <p class="project__desc">
@@ -222,7 +239,7 @@
           <div class="project__head">
             <h3 class="project__title">game-off-14</h3>
             <div class="project__links">
-              <a href="https://github.com/Merrick-McLean/GameOff14" aria-label="GitHub repo"><svg class="icon"><use href="#i-github" /></svg></a>
+              <a href="https://github.com/Merrick-McLean/GameOff14" aria-label="GitHub repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github" /></svg></a>
             </div>
           </div>
           <p class="project__desc">
@@ -249,14 +266,15 @@
       </header>
       <ol class="timeline">
         <li class="timeline__item">
-          <div class="timeline__when">2021-2026</div>
+          <div class="timeline__when">2021 - Oct 2026 (expected)</div>
           <div class="timeline__body">
             <h3>B.Sc. Computer Science <span class="timeline__at">@ University of Victoria</span></h3>
             <p>
               Specialization in Computer Graphics, with a minor in Business.
-              Coursework spanning real-time rendering, GPU programming, geometry
-              processing, and the math underneath them. This was paired with the business
-              side for the product and team around the tech.
+              Coursework spanning core software engineering, algorithms, and
+              data structures, alongside real-time rendering and GPU programming.
+              This was paired with the business side for the product and team
+              around the tech.
             </p>
             <p>
               Relevant coursework:
@@ -289,7 +307,7 @@
         <li class="timeline__item">
           <div class="timeline__when">2026 - ?</div>
           <div class="timeline__body">
-            <h3>Graphics Programmer <span class="timeline__at">@ Your Company Here</span></h3>
+            <h3>Software Developer <span class="timeline__at">@ Your Company Here</span></h3>
             <p>
               This slot's open. You could be next. 
             </p>
@@ -306,14 +324,14 @@
           <span class="console__controls" aria-hidden="true">
             <span class="console__btn">&#9472;</span>
             <span class="console__btn">&#9633;</span>
-            <span class="console__btn console__btn--close" data-tip="but its pretty :(">&#10005;</span>
+            <span class="console__btn console__btn--close" data-tip="but it's pretty :(">&#10005;</span>
           </span>
         </div>
         <pre id="torus" class="console__screen" aria-hidden="true"
-             data-idle="renderer idle: reduced motion preference detected"></pre>
+             data-idle="renderer idle :: requires javascript and motion"></pre>
         <p class="console__credit">
           torus rendering after Andy Sloane's
-          <a href="https://www.a1k0n.net/2011/07/20/donut-math.html" rel="noopener">donut math</a>
+          <a href="https://www.a1k0n.net/2011/07/20/donut-math.html" target="_blank" rel="noopener noreferrer">donut math</a>
         </p>
       </div>
     </section>
@@ -363,8 +381,8 @@
           Find me here:
         </p>
         <ul class="contact__socials">
-          <li><a href="https://github.com/Cthulhu5227">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/jett-schreiber-b66212236/">LinkedIn</a></li>
+          <li><a href="https://github.com/Cthulhu5227" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jett-schreiber-b66212236/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         </ul>
       </div>
     </section>
