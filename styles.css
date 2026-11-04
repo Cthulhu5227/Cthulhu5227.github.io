@@ -383,7 +383,7 @@ main {
   letter-spacing: 0.06em;
 }
 
-/* console (astro travel) */
+/* console (ASCII animation windows) */
 .section--console {
   padding: 32px 0;
 }
@@ -430,14 +430,14 @@ main {
   color: var(--text);
 }
 
+/* close button, with a themed tooltip */
+.console__btn--close {
+  position: relative;
+}
+
 .console__btn--close:hover {
   background: #e81123;
   color: #fff;
-}
-
-/* themed tooltip on the close button */
-.console__btn--close {
-  position: relative;
 }
 
 .console__btn--close::after {
