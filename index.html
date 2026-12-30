@@ -65,11 +65,11 @@
         I'm <span class="accent">Jett Schreiber</span>.
       </h1>
       <p class="hero__lede">
-        I am a software developer with experience across graphics and real-time
-        systems, backed by a broader interest in performance-minded engineering
-        and problem solving wherever it shows up in the stack. I like digging
-        into hard technical problems, whether that's a shader, a data pipeline,
-        or an everyday application. Currently looking for my next role.
+        I'm a software developer focused on graphics and real-time systems:
+        Vulkan rendering, geometry processing, shaders, and game jams. I like
+        digging into hard technical problems and making things run fast, and
+        I'm just as happy building everyday applications. Currently looking
+        for my next role.
       </p>
       <div class="hero__cta">
         <a href="#projects" class="btn btn--primary">view projects</a>
@@ -78,7 +78,7 @@
       <div class="hero__meta">
         <code>~/portfolio</code>
         <span class="sep">·</span>
-        <code>last updated <time datetime="2026-11-04">nov 2026</time></code>
+        <code>last updated <time datetime="2026-12-30">dec 2026</time></code>
       </div>
     </section>
 
@@ -106,7 +106,7 @@
           <ul>
             <li><span class="tag">languages</span> C++ · JS · Python</li>
             <li><span class="tag">shaders</span> GLSL · GDShader</li>
-            <li><span class="tag">apis</span> Vulkan · OpenGL</li>
+            <li><span class="tag">apis</span> Vulkan</li>
             <li><span class="tag">libraries</span> NumPy · SciPy · libigl · PyVista</li>
             <li><span class="tag">tools</span> Blender · git · Rokoko</li>
           </ul>
@@ -137,7 +137,7 @@
       </header>
       <ul class="projects">
         <li class="project">
-          <img class="project__media" src="pics/vulkan-renderer.png" alt="Keenan Crane's Spot cow model, textured and lit, rendered by the Vulkan renderer." loading="lazy" />
+          <img class="project__media project__media--vulkan" src="pics/vulkan-renderer.png" alt="Keenan Crane's Spot cow model covered in shell-textured fur, rendered by the Vulkan renderer." loading="lazy" />
           <div class="project__head">
             <h3 class="project__title">vulkan-renderer</h3>
             <div class="project__links">
@@ -145,15 +145,18 @@
             </div>
           </div>
           <p class="project__desc">
-            A real-time renderer written from scratch in C++20 on the raw
-            Vulkan 1.3 API, with no engine or wrapper library. Uses dynamic
-            rendering and <code>synchronization2</code>, two frames in flight
-            (each with its own command buffer, fence, uniform buffer, and
-            descriptor set), a shared depth buffer, and swap-chain recreation
-            on resize and minimize. Loads textured OBJ models through a
-            hand-written loader, with memory managed by VMA. Next up:
-            <em>Shadow of the Colossus</em>-style fur using shell texturing and
-            silhouette fins, after Lengyel et al. 2001.
+            A real-time renderer in C++20 on the raw Vulkan 1.3 API, with no
+            engine. It started from Sascha Willems'
+            <a href="https://www.howtovulkan.com" target="_blank" rel="noopener noreferrer">How to Vulkan</a>
+            tutorial, which I'm adapting into a fur renderer. Uses dynamic
+            rendering and <code>synchronization2</code>, buffer device address
+            to pass per-frame shader data as a GPU pointer, descriptor indexing
+            for textures, two frames in flight, and swap-chain recreation on
+            resize. The fur is drawn as 32 instanced shells pushed out along
+            the model's normals, with each one cut away to leave tapered
+            strands. Next up: hair lighting, softer edges, and silhouette fins
+            for <em>Shadow of the Colossus</em>-style fur, after Lengyel et al.
+            2001.
           </p>
           <ul class="project__tags">
             <li>C++20</li>
@@ -190,31 +193,6 @@
             <li>libigl</li>
             <li>PyVista</li>
             <li>Geometry Processing</li>
-          </ul>
-        </li>
-
-        <li class="project">
-          <img class="project__media" src="pics/4d.png" alt="A 4-dimensional object projected and rendered in the 4D physics engine's visualization tool." loading="lazy" />
-          <div class="project__head">
-            <h3 class="project__title">4d-Physics-Engine</h3>
-            <div class="project__links">
-              <a href="https://github.com/JohnnyTheBus/4d-Physics-Engine" aria-label="GitHub repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github" /></svg></a>
-            </div>
-          </div>
-          <p class="project__desc">
-            A basic physics engine working in 4-dimensional space, built with a
-            small team on a shared repo. Implements collision detection,
-            constraint solving, and rigid-body dynamics in a hyperspace
-            environment. Includes visualization tools across multiple platforms
-            to explore and interact with 4D physical systems in real time.
-          </p>
-          <ul class="project__tags">
-            <li>Python</li>
-            <li>JavaScript</li>
-            <li>OpenGL / Vispy</li>
-            <li>Physics Simulation</li>
-            <li>4D Visualization</li>
-            <li>Collaboration</li>
           </ul>
         </li>
 
@@ -268,6 +246,7 @@
             <h3 class="project__title">fate-shifter</h3>
             <div class="project__links">
               <a href="https://github.com/Cthulhu5227/GameOffShift" aria-label="GitHub repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github" /></svg></a>
+              <a href="https://cthulhu5227.itch.io/fate-shifter" aria-label="Play on itch.io" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external" /></svg></a>
             </div>
           </div>
           <p class="project__desc">
@@ -275,6 +254,7 @@
             <em>Shift</em>), built in Godot. You watch over a city dotted with
             <em>fates</em>, small moments in people's lives, and nudge their
             odds with tarot cards.
+          </p>
           <ul class="project__tags">
             <li>Godot</li>
             <li>GDScript</li>
@@ -343,13 +323,11 @@
       </header>
       <ol class="timeline">
         <li class="timeline__item">
-          <div class="timeline__when">Jan 2025 – Aug 2025</div>
+          <div class="timeline__when">2026 – ?</div>
           <div class="timeline__body">
-            <h3>IT Support Technician <span class="timeline__at">@ Blackman Support Services</span></h3>
+            <h3>Software Developer <span class="timeline__at">@ Your Company Here</span></h3>
             <p>
-              Worked in the IT department, providing technical support and maintenance of
-              computer systems. Hands-on networking and hardware knowledge, with
-              server setup and troubleshooting skills.
+              This slot's open. You could be next.
             </p>
           </div>
         </li>
@@ -366,11 +344,13 @@
           </div>
         </li>
         <li class="timeline__item">
-          <div class="timeline__when">2026 – ?</div>
+          <div class="timeline__when">Jan 2025 – Aug 2025</div>
           <div class="timeline__body">
-            <h3>Software Developer <span class="timeline__at">@ Your Company Here</span></h3>
+            <h3>IT Support Technician <span class="timeline__at">@ Blackman Support Services</span></h3>
             <p>
-              This slot's open. You could be next.
+              Worked in the IT department, providing technical support and maintenance of
+              computer systems. Hands-on networking and hardware knowledge, with
+              server setup and troubleshooting skills.
             </p>
           </div>
         </li>
@@ -439,11 +419,13 @@
       </header>
       <div class="contact">
         <p class="contact__lede">
-          Find me here:
+          Hiring, or want to talk about a project? The best way to reach me is
+          a message on LinkedIn.
         </p>
         <ul class="contact__socials">
+          <li><a href="https://www.linkedin.com/in/jett-schreiber-b66212236/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a></li>
           <li><a href="https://github.com/Cthulhu5227" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/jett-schreiber-b66212236/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://cthulhu5227.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></li>
         </ul>
       </div>
     </section>

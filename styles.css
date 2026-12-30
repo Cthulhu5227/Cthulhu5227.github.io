@@ -133,6 +133,7 @@ code {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -556,6 +557,13 @@ main {
   background: #06070a;
 }
 
+/* Nearly square screenshot: show all of it, with the sides filled in the
+   renderer's own clear color. */
+.project__media--vulkan {
+  object-fit: contain;
+  background: rgb(0, 0, 124);
+}
+
 .project__head {
   display: flex;
   justify-content: space-between;
@@ -725,14 +733,15 @@ main {
 }
 
 /* responsive */
-@media (max-width: 720px) {
+/* Below this the full prompt and all six links run into each other. */
+@media (max-width: 1024px) {
   .nav {
     padding: 14px 20px;
   }
 
   .nav__links {
-    position: fixed;
-    inset: 60px 0 auto 0;
+    position: absolute;
+    inset: 100% 0 auto 0;
     flex-direction: column;
     background: var(--bg-elev);
     border-bottom: 1px solid var(--border);
@@ -754,7 +763,16 @@ main {
   .nav__toggle {
     display: flex;
   }
+}
 
+/* Not enough room for the whole prompt next to the menu button. */
+@media (max-width: 520px) {
+  .nav__name {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
   main {
     padding: 0 20px;
   }
